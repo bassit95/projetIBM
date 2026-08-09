@@ -1,67 +1,51 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelBloom</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Culture</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="screen active" id="screen-start">
+        <h2>Quiz Culture</h2>
+        <p>Test your kulture knowlegde of the world</p>
+        <button id="btn-startQuiz">start Quiz</button>
+      </div>
 
-    <nav class="navbar">
-        <div class="logo">TravelBloom</div>
-        <div class="nav-links">
-            <a href="#" onclick="showSection('home')">Accueil</a>
-            <a href="#" onclick="showSection('about')">À Propos</a>
-            <a href="#" onclick="showSection('contact')">Contactez-nous</a>
+      <div class="screen" id="screen-second">
+        <h2 id="part-question">Faire ton choix</h2>
+        <div class="info-quiz">
+          <p>
+            questions <span id="current-questions">0</span> of
+            <span id="total-questions">0</span>
+          </p>
+          <p id="chrono">00:00</p>
         </div>
-        <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Entrez un mot-clé (plage, temple, pays)...">
-            <button id="btnSearch">Rechercher</button>
-            <button id="btnClear">Effacer</button>
+
+        <div id="quiz-container">
+          <h2 id="question"></h2>
+          <div id="images"></div>
         </div>
-    </nav>
-
-    <main id="home" class="content-section active">
-        <div class="hero">
-            <h1>Explorez le monde comme jamais auparavant</h1>
-            <p>Découvrez des lieux incroyables, des temples historiques et des plages ensoleillées à travers le globe. Plongez au cœur d'une exploration culturelle unique et enrichissante.</p>
-            <button class="btn-book" onclick="alert('Redirection vers la page de réservation...')">Réserver maintenant</button>
+        <div class="answer-progress">
+          <div id="answers"></div>
+          <div class="progress-container">
+            <div class="progress-circle" id="progress-circle">
+              <span id="progress-text">0%</span>
+            </div>
+          </div>
         </div>
-    </main>
-
-    <main id="about" class="content-section">
-        <div class="container">
-            <h2>À Propos de Nous</h2>
-            <p>Bienvenue chez TravelBloom. Nous sommes dédiés à vous fournir les meilleures recommandations de voyage adaptées à vos envies. Notre mission est de simplifier la planification de vos aventures en organisant les destinations en catégories faciles à explorer.</p>
-            <h3>Directives pour l'Équipe</h3>
-            <p>Les membres de l'équipe doivent veiller à l'exactitude des données, mettre régulièrement à jour les descriptions et utiliser des images libres de droits de haute qualité pour garantir une expérience utilisateur optimale.</p>
+      </div>
+      <div class="screen" id="screen-third">
+        <h2>Quiz Result</h2>
+        <div class="info-result">
+          <p id="score-screen">score : <span id="score">0</span></p>
+          <h2 id="result-message">good job</h2>
         </div>
-    </main>
-
-    <main id="contact" class="content-section">
-        <div class="container">
-            <h2>Contactez-nous</h2>
-            <p>Vous avez des questions ? Contactez-nous à tout moment à l'adresse <strong>contact@travelbloom.com</strong> ou remplissez le formulaire ci-dessous.</p>
-            <form id="contactForm" onsubmit="event.preventDefault(); alert('Message envoyé avec succès !');">
-                <input type="text" placeholder="Votre Nom" required>
-                <input type="email" placeholder="Votre Email" required>
-                <textarea placeholder="Votre Message" rows="5" required></textarea>
-                <button type="submit">Envoyer</button>
-            </form>
-        </div>
-    </main>
-
-    <section id="resultsContainer" class="results-container"></section>
-
-    <footer class="social-footer">
-        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
-        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
-        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
-    </footer>
-
+        <button id="btn-RestartQuiz">Restart Quiz</button>
+      </div>
+    </div>
     <script src="js/script.js"></script>
-</body>
+  </body>
 </html>
